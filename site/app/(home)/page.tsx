@@ -5,7 +5,7 @@ import { Command } from "~/components/home/command";
 import { Practice } from "~/components/home/practice";
 import { Screens } from "~/components/home/screens";
 import { SetupBuilder } from "~/components/home/setup-builder";
-import { LIVE_COPY, repositoryUrl } from "~/lib/shared";
+import { repositoryUrl } from "~/lib/shared";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -109,11 +109,7 @@ export default function HomePage() {
       <footer className={styles.footer}>
         <div>
           <h2>Read it, change it</h2>
-          <p>
-            The code is under the Apache 2.0 licence. A copy with the default
-            settings runs at{" "}
-            <a href={LIVE_COPY}>{LIVE_COPY.replace("https://", "")}</a>.
-          </p>
+          <p>The code is under the Apache 2.0 licence.</p>
         </div>
         <ul>
           <li>

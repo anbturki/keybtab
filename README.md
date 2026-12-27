@@ -18,7 +18,7 @@ npx @aliturki/keybtab setup    # make your own copy: name, colours, lessons, goa
 
 Progress stays in your browser. There are no accounts, and visit counting is off unless you turn it on.
 
-Read more at [keybtab.aliturki.com](https://keybtab.aliturki.com): [every setting](https://keybtab.aliturki.com/docs/configuration), [hosting](https://keybtab.aliturki.com/docs/hosting) and [limits](https://keybtab.aliturki.com/docs#what-it-leaves-out). A copy with the default settings runs at [typing.aliturki.com](https://typing.aliturki.com).
+Read more at [keybtab.aliturki.com](https://keybtab.aliturki.com): [every setting](https://keybtab.aliturki.com/docs/configuration), [hosting](https://keybtab.aliturki.com/docs/hosting) and [limits](https://keybtab.aliturki.com/docs#what-it-leaves-out).
 
 ## Develop
 

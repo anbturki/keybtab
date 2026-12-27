@@ -5,7 +5,6 @@ export const appDescription =
   "Open source touch typing lessons for the Arabic keyboard. Run them on your computer or set up your own copy.";
 export const docsRoute = "/docs";
 export const docsImageRoute = "/og/docs";
-export const LIVE_COPY = "https://typing.aliturki.com";
 
 export const gitConfig = {
   user: "anbturki",
