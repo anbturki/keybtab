@@ -1,0 +1,118 @@
+---
+title: Configuration
+description: Every setting, what it accepts, and its default.
+---
+
+Settings live in `keybtab.json` in the folder of your copy. Nothing is required: each setting has a default, and the defaults give the course as it runs at [typing.aliturki.com](https://typing.aliturki.com), without its introduction video and visit counting.
+
+```json title="keybtab.json"
+{
+  "name": { "ar": "مدرسة الأصابع", "en": "Finger School" },
+  "address": "https://typing.example.com",
+  "language": { "default": "en", "switcher": true }
+}
+```
+
+Change them with the [wizard](./customise.mdx), in the file, or with `--set`. In `--set`, join the levels with a dot: `--set language.default=en`. `npx keybtab check` checks the file.
+
+## Name and address
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `name.ar` | Text, 60 characters at most | الكيبتاب |
+| `name.en` | Text, 60 characters at most | Keybtab |
+| `tagline.ar` | Text, 120 at most. Follows the name in the browser tab and link previews | تعلّم الكتابة السريعة بالعربية |
+| `tagline.en` | The same line in English | Learn to touch type in Arabic |
+| `description.ar` | Text, 300 at most. Shown in search results | A sentence about the lessons |
+| `description.en` | The same in English | A sentence about the lessons |
+| `keywords` | A list of texts | Eight search terms in Arabic and English |
+| `address` | An address such as `https://typing.example.com`, without a path, or `null` | `null` |
+
+Without an `address` there is no link preview picture, canonical address or sitemap.
+
+## Look
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `colors.brand` | A colour such as `#3b82f6`. Keycaps and highlights | `#3b82f6` |
+| `colors.brandDeep` | A colour dark enough for white text. Buttons | `#1d4ed8` |
+| `language.default` | `ar`, `en`. The menus, not the typing | `ar` |
+| `language.switcher` | `true`, `false`. Lets visitors change the language | `false` |
+| `theme.default` | `light`, `dark`, `system` | `light` |
+| `theme.switcher` | `true`, `false`. Lets visitors change the theme | `false` |
+
+## Course
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `course.stages` | A list of `intro`, `home-row`, `top-row`, `bottom-row`, `hamza`, `harakat`, `symbols`, `words`, `sentences`, `tests`. At least one | All ten |
+| `course.games` | A list of `home-row-07`, `home-row-16`, `home-row-26`, `top-row-07`, `top-row-16`, `top-row-29`, `bottom-row-21` | All seven |
+| `course.hiddenLessons` | A list of lesson names, as in the address of a lesson: `/lesson/home-row-03` | None |
+| `game.balloons` | 5 to 100. Balloons in one game | `24` |
+| `game.pace` | `slow`, `normal`, `fast` | `normal` |
+
+Lessons left out are left out of the published pages too, and the rest are numbered again. A learner's progress is kept by lesson name, so hiding a lesson and bringing it back loses nothing.
+
+## Goals
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `goals.accuracy` | 50 to 100. Percent needed to pass a lesson | `90` |
+| `goals.topAccuracy` | 50 to 100. Percent needed for three stars | `97` |
+| `goals.startSpeed` | 1 to 100. Words a minute in the first lesson | `8` |
+| `goals.lessonsPerExtraWord` | 1 to 50. Lessons before the goal grows by one word | `4` |
+| `goals.topSpeed` | 1 to 150. The goal stops growing here | `35` |
+| `goals.testAccuracy` | 50 to 100. Percent needed to pass a speed test | `92` |
+| `goals.testStartSpeed` | 1 to 150. Words a minute in the first speed test | `12` |
+| `goals.testSpeedStep` | 0 to 50. Words added for each next test | `4` |
+| `goals.testSeconds` | 15 to 600. Length of a speed test | `60` |
+
+## First visit
+
+What is on when someone opens the site for the first time. Each learner can change it, and their choice is kept.
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `learner.showKeyboard` | `true`, `false` | `true` |
+| `learner.showHands` | `true`, `false` | `true` |
+| `learner.keySound` | `true`, `false`. A sound for each key | `true` |
+| `learner.feedbackSound` | `true`, `false`. Right and wrong sounds | `true` |
+
+## Introduction video
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `introVideo` | `null`, or an object with the settings below | `null` |
+| `introVideo.video` | A path such as `/video/intro.mp4`. Required | |
+| `introVideo.captions` | A path to a `.vtt` file. Required | |
+| `introVideo.poster` | A path to a picture shown before it plays | None |
+| `introVideo.chapters` | A list of `{ "title": "...", "seconds": 0 }` | None |
+
+The paths are files in your [`files/` folder](./customise.mdx#your-own-files).
+
+## Visit counting
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `visits.counter` | `none`, `posthog` | `none` |
+| `visits.posthogKey` | The project key, `phc_...`. Required for `posthog` | `null` |
+| `visits.posthogRegion` | `us`, `eu`, `own` | `us` |
+| `visits.posthogAddress` | The address of your own PostHog. Required for `own` | `null` |
+
+## Hosting
+
+| Setting | Accepts | Default |
+| --- | --- | --- |
+| `hosting.host` | `folder`, `cloudflare`, `docker` | `folder` |
+| `hosting.worker` | The Worker's name on Cloudflare: lowercase letters, digits and hyphens | `keybtab` |
+| `hosting.domain` | A domain on your Cloudflare account, or `null` for a `workers.dev` address | `null` |
+| `hosting.dockerPort` | 1024 to 65535. The port on your machine | `3570` |
+
+## Credentials
+
+These are never part of `keybtab.json`. Keep them in `.env` in the same folder, where the wizard saves them, or in the environment, which wins.
+
+| Name | Needed for | Where to get it |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | `keybtab deploy` to Cloudflare | [Cloudflare API tokens](https://dash.cloudflare.com/profile/api-tokens), template "Edit Cloudflare Workers" |
+| `CLOUDFLARE_ACCOUNT_ID` | The same | The wizard finds it. Also in the address of your Cloudflare dashboard |

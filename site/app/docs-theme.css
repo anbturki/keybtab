@@ -1,0 +1,107 @@
+@theme {
+  --font-sans: var(--font-alexandria), "Noto Sans Arabic", Arial, sans-serif;
+  --font-mono: var(--font-dm-mono), var(--font-alexandria), Menlo, monospace;
+
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #1a2036;
+  --color-fd-muted: #f3f5f8;
+  --color-fd-muted-foreground: #525c75;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #1a2036;
+  --color-fd-card: #f3f5f8;
+  --color-fd-card-foreground: #1a2036;
+  --color-fd-border: #1a203624;
+  --color-fd-primary: #1b5fbd;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #e3e7ee;
+  --color-fd-secondary-foreground: #1a2036;
+  --color-fd-accent: #e3e7ee;
+  --color-fd-accent-foreground: #1a2036;
+  --color-fd-ring: #1b6fd6;
+}
+
+.dark {
+  --color-fd-background: #1a2036;
+  --color-fd-foreground: #eef1f8;
+  --color-fd-muted: #232b46;
+  --color-fd-muted-foreground: #adb7cf;
+  --color-fd-popover: #232b46;
+  --color-fd-popover-foreground: #eef1f8;
+  --color-fd-card: #232b46;
+  --color-fd-card-foreground: #eef1f8;
+  --color-fd-border: #adb7cf33;
+  --color-fd-primary: #8fbcff;
+  --color-fd-primary-foreground: #1a2036;
+  --color-fd-secondary: #2b3555;
+  --color-fd-secondary-foreground: #eef1f8;
+  --color-fd-accent: #35405f;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #8fbcff;
+}
+
+#nd-sidebar,
+#nd-sidebar-mobile {
+  border: 0;
+  background: var(--band);
+}
+
+/* The current page is a pressed key. */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  color: var(--ink);
+  background: var(--color-fd-background);
+  box-shadow: inset 0 -3px 0 var(--middle);
+
+  &::before {
+    content: none;
+  }
+}
+
+#nd-page .prose {
+  line-height: 1.75;
+
+  & :is(h2, h3) {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  & :is(p, ul, ol) {
+    max-width: 44em;
+  }
+
+  & ul:not([class]) {
+    list-style: square;
+  }
+
+  & :not(pre) > code {
+    border: 0;
+    border-radius: 5px;
+    padding: 0.15em 0.4em;
+    background: var(--color-fd-secondary);
+    font-size: 0.9em;
+  }
+}
+
+#nd-page .prose table {
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+
+  & :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid var(--color-fd-border);
+    padding: 0.65rem 1rem 0.65rem 0;
+    background: none;
+    vertical-align: top;
+  }
+
+  & th {
+    font-weight: 600;
+  }
+}
+
+#nd-page figure.shiki {
+  border: 0;
+  background: var(--color-fd-card);
+}

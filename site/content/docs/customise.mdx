@@ -1,0 +1,95 @@
+---
+title: Make it yours
+description: Set up your own copy with the wizard, by hand, or from a script.
+---
+
+## With the wizard
+
+```bash
+npx keybtab setup
+```
+
+The wizard asks which parts you want to change. Move with the arrow keys, press space to choose and enter to go on. Everything you leave out keeps its value.
+
+| Part | What it asks |
+| --- | --- |
+| Name and description | The name, the line after it and the description, in Arabic and English |
+| Colours, language and appearance | One of five colours or your own, the menu language, light or dark, and whether visitors may switch |
+| Lessons and games | Which stages, games and lessons to offer, and how fast the balloons rise |
+| Speed goals | Gentle, standard, demanding, or your own numbers |
+| Keyboard, hands and sounds | What is on when someone first opens the site |
+| Introduction video | Your own video and its captions, for the first lesson |
+| Visit counting | Off, or PostHog with your own project |
+| Where it lives | A folder, Cloudflare Workers or Docker, and the address |
+
+At the end it shows a summary and asks before it saves. `Ctrl+C` stops at any point without changing your saved settings. Run it again whenever you want: your last answers are filled in.
+
+## What it writes
+
+| File | What it is |
+| --- | --- |
+| `keybtab.json` | Your settings, only the ones that differ from the defaults |
+| `.env` | Your Cloudflare token, if you gave one |
+| `files/` | Your own files, copied into the site as they are |
+| `site/` | The finished pages. Deleted and made again by each build, so do not edit it |
+
+For Docker or Cloudflare there are also `Dockerfile`, `nginx.conf`, `compose.yaml` or `wrangler.jsonc`. Each build writes them again. If you already have a file with one of these names, or a `site/` folder of your own, Keybtab stops and leaves it alone.
+
+## By hand
+
+Edit `keybtab.json`, then:
+
+```bash
+npx keybtab check   # says what is wrong, if anything
+npx keybtab         # look at it on this computer
+npx keybtab build   # write the pages to site/
+```
+
+## From a script
+
+Without a terminal the wizard does not ask. Name each setting with `--set`:
+
+```bash
+npx keybtab setup my-copy --yes \
+  --set 'name.en=Finger School' \
+  --set 'name.ar=مدرسة الأصابع' \
+  --set language.default=en \
+  --set 'course.stages=["intro","home-row","top-row"]'
+```
+
+Lists and objects are JSON. A wrong name or value stops the command before anything is written.
+
+## Your own files
+
+Everything in `files/` is copied over the finished site. Use it to replace the pictures:
+
+| File | What it replaces |
+| --- | --- |
+| `files/icon.svg` | The icon in the browser tab |
+| `files/apple-icon` | The icon on a phone's home screen, a 180 by 180 PNG without an ending in its name |
+| `files/opengraph-image` | The link preview picture, a 1200 by 630 PNG without an ending in its name |
+
+Without your own, Keybtab draws these from your name and colours.
+
+Links in `files/` are followed: the site gets a copy of whatever they point to, so it becomes public. A link that leads nowhere is left out, with a warning. Names that start with a dot are left out too.
+
+## An introduction video
+
+The first lesson can play your video instead of showing the drawings. Put the files in `files/`, then name them:
+
+```json title="keybtab.json"
+{
+  "introVideo": {
+    "video": "/video/intro.mp4",
+    "captions": "/video/intro.vtt",
+    "chapters": [
+      { "title": "How to sit", "seconds": 0 },
+      { "title": "Your fingers", "seconds": 18.5 }
+    ]
+  }
+}
+```
+
+Captions are required, so that everyone can follow it.
+
+Chapter buttons need a host that can send part of a file. Cloudflare Workers sends the whole file, so a jump may not work until the video has loaded.

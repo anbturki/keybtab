@@ -1,0 +1,44 @@
+/* One colour for each finger. They mean "press with this finger" and nothing else. */
+:root {
+  --little: #d92f72;
+  --ring: #7446d0;
+  --middle: #1b6fd6;
+  --index: #0b8a4f;
+  --thumb: #f2ae1c;
+
+  --ground: #f3f5f8;
+  --band: #e3e7ee;
+  --band-code: #cfd6e1;
+  --ink: #1a2036;
+  --soft: #525c75;
+  --faint: #b3bbca;
+  --case: #c3cad6;
+  --case-ink: #1a2036;
+  --blank: #dfe4ec;
+  --cap: #ffffff;
+  --field: #8791a6;
+  --field-ground: #ffffff;
+  --code: #1a2036;
+}
+
+.dark {
+  --little: #e8508c;
+  --ring: #9570e6;
+  --middle: #3f8cf0;
+  --index: #1ba566;
+  --thumb: #f2ae1c;
+
+  --ground: #1a2036;
+  --band: #232b46;
+  --band-code: #35405f;
+  --ink: #eef1f8;
+  --soft: #adb7cf;
+  --faint: #55607f;
+  --case: #0f1426;
+  --case-ink: #dbe1ee;
+  --blank: #262f4b;
+  --cap: #f6f8fc;
+  --field: #7d89ab;
+  --field-ground: #1a2036;
+  --code: #0f1426;
+}

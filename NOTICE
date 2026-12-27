@@ -1,0 +1,9 @@
+Keybtab
+Copyright 2026 Ali Turki
+
+The logo shapes, the two fonts used to draw link preview pictures and the font of the pages come from Noto Sans Arabic,
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic), SIL Open Font License 1.1.
+The licence is in cli/fonts/OFL.txt, and in dist/fonts/OFL.txt of the published package.
+
+The published package holds built pages with code from other open source projects.
+Their names and licences are in dist/THIRD_PARTY.txt.

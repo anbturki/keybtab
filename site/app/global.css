@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "./palette.css";
+@import "./docs-theme.css";
+
+html {
+  height: 100%;
+  scrollbar-gutter: stable;
+}
+
+/* The page keeps room for the scrollbar, so a dialog must not add it again. */
+html > body[data-scroll-locked] {
+  /* biome-ignore lint/complexity/noImportantStyles: overrides an inline style of the dialog library */
+  margin-right: 0 !important;
+  /* biome-ignore lint/complexity/noImportantStyles: overrides an inline style of the dialog library */
+  --removed-body-scroll-bar-size: 0 !important;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+:is(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 2px;
+}

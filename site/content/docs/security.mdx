@@ -1,0 +1,27 @@
+---
+title: Security and privacy
+description: What Keybtab stores, where credentials go, and how to report a problem.
+---
+
+## Learners
+
+- Progress and choices stay in the learner's browser, under `ar-writer.progress.v1` and `ar-writer.preferences.v2`.
+- There are no accounts and no cookies.
+- Visit counting is off. If you turn it on, the pages send page views and lesson events to the PostHog project you named, and PostHog sets a cookie. Tell your visitors.
+
+## Your credentials
+
+| Credential | Where it is kept | Who can see it |
+| --- | --- | --- |
+| Cloudflare API token | `.env` in the folder of your copy, readable only by you | Only Cloudflare receives it |
+| PostHog project key | `keybtab.json`, and the published pages | Everyone. A project key is made to be public |
+
+The wizard hides the token while you type, never prints it, and adds `.env`, `keybtab.json`, `site/` and `.wrangler/` to `.gitignore`. It saves only a token you type: one from your environment is used but not written to `.env`. Hosting settings are left out of the published pages.
+
+## On your computer
+
+`npx keybtab` listens on `127.0.0.1` only and refuses requests made for any other host name.
+
+## Report a problem
+
+Please do not open a public issue for a security problem. Use "Report a vulnerability" on the [Security tab](https://github.com/anbturki/keybtab/security) of the repository.

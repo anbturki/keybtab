@@ -1,0 +1,145 @@
+.home {
+  --page: 1280px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  flex: 1;
+  color: var(--ink);
+  background: var(--ground);
+  font-weight: 350;
+}
+
+.title {
+  max-width: 13em;
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34em;
+  margin-block: 1.25rem 1.5rem;
+  text-wrap: pretty;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.section {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+}
+
+.home h2 {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.section > h2 + p {
+  max-width: 42em;
+  margin-block: 0.9rem 2.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.home p a,
+.footer a {
+  text-decoration: underline;
+  text-decoration-color: var(--middle);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.home p code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--band-code);
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.band {
+  background: var(--band);
+}
+
+.stages {
+  columns: 2;
+  column-gap: 4rem;
+  margin-top: 2.5rem;
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: 1fr auto 2.5rem;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  break-inside: avoid;
+}
+
+.stages li > :nth-child(2) {
+  color: var(--soft);
+}
+
+.stages li > :last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2.5rem 4rem;
+  margin-top: 2rem;
+  line-height: 1.65;
+}
+
+.columns h3 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.columns ul {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+  padding-left: 1.1rem;
+  list-style: square;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 0 var(--gutter) 4.5rem;
+}
+
+.footer p {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  line-height: 1.65;
+}
+
+.footer ul {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+@media (width < 720px) {
+  .stages {
+    columns: 1;
+  }
+}

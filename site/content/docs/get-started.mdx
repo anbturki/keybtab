@@ -1,0 +1,55 @@
+---
+title: Get started
+description: Run Keybtab on your computer with one command.
+---
+
+You need [Node.js](https://nodejs.org) 22 or newer. You do not need to download the code.
+
+## Run it
+
+```bash
+npx keybtab
+```
+
+It prints an address such as `http://127.0.0.1:3570`. Open it in your browser. Only your computer can reach it. Press `Ctrl+C` to stop.
+
+Keybtab takes the first free port from 3570 to 3579. To choose another one:
+
+```bash
+npx keybtab --port 4000
+```
+
+Your progress belongs to the address, so keep the same port if you want to find it again.
+
+## Keep it installed
+
+`npx` downloads Keybtab the first time and may download it again later. To keep it:
+
+```bash
+npm install --global keybtab
+keybtab
+```
+
+## Make your own copy
+
+```bash
+npx keybtab setup
+```
+
+It asks for a folder, then for the parts you want to change. See [Make it yours](./customise.mdx).
+
+## Update
+
+```bash
+npx keybtab@latest
+```
+
+If you have your own copy, open its folder and run `npx keybtab@latest build`. Your settings stay as they are. Settings you never changed take the defaults of the new version.
+
+## Remove it
+
+```bash
+npm uninstall --global keybtab
+```
+
+Then delete the folder of your copy, if you made one. If you put a copy online, remove it there too: see [Hosting](./hosting.mdx#take-it-down).

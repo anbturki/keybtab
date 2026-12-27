@@ -1,0 +1,214 @@
+.practice {
+  container-type: inline-size;
+}
+
+.practice [data-finger="pinky"] {
+  --finger: var(--little);
+}
+.practice [data-finger="ring"] {
+  --finger: var(--ring);
+}
+.practice [data-finger="middle"] {
+  --finger: var(--middle);
+}
+.practice [data-finger="index"] {
+  --finger: var(--index);
+}
+.practice [data-finger="thumb"] {
+  --finger: var(--thumb);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem 3rem;
+  align-items: end;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 2.5rem var(--gutter) 1.75rem;
+}
+
+.word {
+  text-align: right;
+}
+
+.letters {
+  font-size: clamp(5rem, 13cqi, 11rem);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-block: -0.1em -0.05em;
+  white-space: nowrap;
+}
+
+.letters [data-state="typed"] {
+  color: var(--ink);
+}
+.letters [data-state="next"] {
+  color: var(--finger);
+}
+.letters [data-state="waiting"] {
+  color: var(--faint);
+}
+
+.meaning {
+  color: var(--soft);
+}
+
+.hint {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+}
+
+/* The keyboard */
+
+.case {
+  background: var(--case);
+  padding: 14px 14px 10px;
+}
+
+.keys {
+  --gap: 6px;
+  --height: clamp(40px, 4.7cqi, 74px);
+  display: grid;
+  gap: var(--gap);
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+}
+
+.key,
+.blank {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--height);
+  border-radius: 7px;
+}
+
+.blank {
+  background: var(--blank);
+}
+
+.key {
+  position: relative;
+  color: #fff;
+  background: var(--finger);
+  box-shadow: inset 0 -5px 0 #0003;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.key[data-finger="thumb"] {
+  color: #1a2036;
+}
+
+.latin {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.5rem;
+  font-size: clamp(0.625rem, 0.9cqi, 0.875rem);
+  line-height: 1;
+}
+
+.arabic {
+  display: block;
+  padding-bottom: 6px;
+  font-size: clamp(1.25rem, 2.3cqi, 2.125rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.key[data-bump] .arabic::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentcolor;
+}
+
+.key[data-next] {
+  z-index: 1;
+  color: var(--finger);
+  background: var(--cap);
+  box-shadow:
+    inset 0 -5px 0 var(--finger),
+    0 0 0 4px var(--finger);
+}
+
+.key[data-next][data-finger="thumb"] {
+  color: var(--ink);
+}
+
+.key[data-pressed] {
+  transform: translateY(3px);
+  box-shadow: inset 0 -2px 0 #0003;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key {
+    transition: transform 60ms ease-out;
+  }
+  .letters span {
+    transition: color 120ms ease-out;
+  }
+}
+
+.fingers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding-top: 10px;
+  color: var(--case-ink);
+  font-size: 0.875rem;
+}
+
+.fingers li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.45em;
+  border-radius: 3px;
+  background: var(--finger);
+}
+
+@container (max-width: 860px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 2rem;
+  }
+  .latin {
+    display: none;
+  }
+}
+
+/* On a phone the letters matter, so the other keys give up their room. */
+@container (max-width: 640px) {
+  .case {
+    padding-inline: 6px;
+  }
+  .keys {
+    --gap: 3px;
+    --height: 46px;
+  }
+  .row[data-row="number"],
+  .row:not([data-row="space"]) .blank {
+    display: none;
+  }
+  .row[data-row="home"] {
+    padding-inline: 4%;
+  }
+  .row[data-row="bottom"] {
+    padding-inline: 8%;
+  }
+  .key {
+    border-radius: 5px;
+  }
+}

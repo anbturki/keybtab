@@ -1,0 +1,65 @@
+---
+title: Development
+description: Run the code, find your way around it, and send a change.
+---
+
+You need [Bun](https://bun.sh) 1.4 or newer and Node.js 22 or newer.
+
+```bash
+git clone https://github.com/anbturki/keybtab.git
+cd keybtab
+bun install
+bun run dev      # http://localhost:3570
+```
+
+| Command | What it does |
+| --- | --- |
+| `bun run build` | Builds the pages and the command into `dist/` |
+| `bun run start` | Runs the command you built |
+| `bun run lint` | Checks style and lint rules |
+| `bun run typecheck` | Checks types |
+| `bun run test:e2e` | Runs the built wizard in a real terminal |
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `src/lib/lessons` | The course: stages, lessons and their text |
+| `src/lib/keyboard` | The keyboard layout and the finger for each key |
+| `src/lib/settings` | Every setting, its default and its limits |
+| `src/lib/i18n` | The words of the pages, in Arabic and English |
+| `src/components` | The pages |
+| `cli` | The `keybtab` command: wizard, builder, local server, hosts |
+| `src/video` | An introduction video made with Remotion, without its voice |
+| `site` | This website, with its own `package.json` |
+
+## How settings reach the pages
+
+The pages are built once, for everyone. `keybtab build` copies them, writes your settings to `settings.js`, and fills in the title, description, address and pictures that search engines and link previews read. The browser reads `settings.js` before it draws the page.
+
+So the HTML itself holds the default Arabic text until the script runs. A visitor without JavaScript sees that text, and cannot take lessons.
+
+## Common changes
+
+- **A lesson:** edit `src/lib/lessons/curriculum.ts`.
+- **A setting:** add it to `src/lib/settings/schema.ts` with a default, then ask about it in `cli/wizard/sections.ts` and describe it in `site/content/docs/configuration.mdx`.
+- **A place to host:** add one file to `cli/hosts` that follows `port.ts`, its name to `HOSTS`, and one line to `cli/hosts/index.ts`.
+- **A menu language:** add it to `src/lib/i18n`. The types show what is missing.
+
+## The video
+
+`bun run video:studio` opens the introduction video in Remotion. `bun run video:narrate` makes a voice for it with your own ElevenLabs key. [Remotion has its own licence](https://www.remotion.dev/license), and some companies need a paid one. The published package contains neither the video nor Remotion.
+
+## This website
+
+```bash
+cd site
+bun install
+bun run dev      # http://localhost:3575
+```
+
+A push to `main` that changes the website builds it. It is published only when the repository has the Actions variable `CLOUDFLARE_ACCOUNT_ID`, so nothing is published or fails in a fork. To publish your own, change the name and domain in `site/wrangler.jsonc`, then set that variable on the repository (not on an environment) and add the secret `CLOUDFLARE_API_TOKEN` to the `docs-site` environment.
+
+## Send a change
+
+Open an issue before a large change. Before a pull request, run the four checks: `lint`, `typecheck`, `build` and `test:e2e`.

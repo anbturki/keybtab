@@ -1,0 +1,25 @@
+---
+title: Commands
+description: Every command and option.
+---
+
+Each command works on the current folder, or on the folder you name after it.
+
+| Command | What it does |
+| --- | --- |
+| `keybtab` | Opens your copy on this computer. Without a `keybtab.json` it uses the defaults |
+| `keybtab setup [folder]` | Asks the questions, saves the answers and builds the pages |
+| `keybtab build [folder]` | Writes the finished pages to `site/` |
+| `keybtab deploy [folder]` | Builds, shows what will change, asks, then puts the copy online |
+| `keybtab check [folder]` | Checks `keybtab.json` and says what is wrong |
+
+| Option | For | What it does |
+| --- | --- | --- |
+| `--port <number>` | `keybtab` | Uses this port instead of a free one from 3570 to 3579 |
+| `--set <name=value>` | `setup` | Changes one setting without asking. May be repeated |
+| `--yes`, `-y` | `setup`, `deploy` | Asks nothing |
+| `--dry-run` | `deploy` | Checks everything and publishes nothing |
+| `--version`, `-v` | | Prints the version |
+| `--help`, `-h` | | Prints this list |
+
+A command that fails says why and ends with code 1. Stopping the wizard with `Ctrl+C` ends with code 130.

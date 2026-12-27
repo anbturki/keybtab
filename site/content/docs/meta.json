@@ -1,0 +1,17 @@
+{
+  "title": "Keybtab",
+  "pages": [
+    "index",
+    "get-started",
+    "---Use it---",
+    "learn",
+    "customise",
+    "configuration",
+    "commands",
+    "---Put it online---",
+    "hosting",
+    "security",
+    "---Change the code---",
+    "development"
+  ]
+}
