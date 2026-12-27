@@ -12,8 +12,8 @@ Open source touch typing lessons for the Arabic keyboard. They run in the browse
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-npx keybtab          # open the course on your computer
-npx keybtab setup    # make your own copy: name, colours, lessons, goals, hosting
+npx @aliturki/keybtab          # open the course on your computer
+npx @aliturki/keybtab setup    # make your own copy: name, colours, lessons, goals, hosting
 ```
 
 Progress stays in your browser. There are no accounts, and visit counting is off unless you turn it on.

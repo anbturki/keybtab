@@ -30,7 +30,7 @@ export default function HomePage() {
             Each colour is a finger. Put your hands on the keyboard and type the
             word.
           </p>
-          <Command text="npx keybtab" />
+          <Command text="npx @aliturki/keybtab" />
           <p className={styles.note}>
             Opens the whole course on your computer. Needs Node.js 22 or newer.
           </p>
@@ -63,8 +63,8 @@ export default function HomePage() {
           <h2>Set up your own copy</h2>
           <p>
             For a school, a class or yourself. Run{" "}
-            <code>npx keybtab setup</code> and answer its questions, or choose
-            here and copy the command. Every other setting is in the{" "}
+            <code>npx @aliturki/keybtab setup</code> and answer its questions,
+            or choose here and copy the command. Every other setting is in the{" "}
             <Link href="/docs/configuration">configuration page</Link>.
           </p>
           <SetupBuilder />

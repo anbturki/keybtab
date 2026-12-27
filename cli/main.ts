@@ -20,11 +20,11 @@ type Command = (typeof COMMANDS)[number];
 
 const HELP = `Keybtab ${packageJson.version}: learn to touch type in Arabic
 
-  npx keybtab                 Open it on this computer
-  npx keybtab setup [folder]  Make your own copy: name, colours, lessons, hosting
-  npx keybtab build [folder]  Write the finished site to ${SITE_DIR}/
-  npx keybtab deploy [folder] Put it online, after showing what will change
-  npx keybtab check [folder]  Check ${SETTINGS_FILE}
+  npx @aliturki/keybtab                 Open it on this computer
+  npx @aliturki/keybtab setup [folder]  Make your own copy: name, colours, lessons, hosting
+  npx @aliturki/keybtab build [folder]  Write the finished site to ${SITE_DIR}/
+  npx @aliturki/keybtab deploy [folder] Put it online, after showing what will change
+  npx @aliturki/keybtab check [folder]  Check ${SETTINGS_FILE}
 
 Options
   --port <number>      start: use this port instead of a free one from 3570 to 3579
@@ -112,7 +112,7 @@ async function runSetup(
   outro(
     result === undefined
       ? "Nothing was saved."
-      : `See it here: ${result.commandPrefix}npx keybtab`,
+      : `See it here: ${result.commandPrefix}npx @aliturki/keybtab`,
   );
 }
 
@@ -163,7 +163,9 @@ async function dispatch(args: string[]): Promise<void> {
   }
   const [word = "start", place] = positionals;
   if (!isCommand(word)) {
-    throw new UserError(`"${word}" is not a command. See: npx keybtab --help`);
+    throw new UserError(
+      `"${word}" is not a command. See: npx @aliturki/keybtab --help`,
+    );
   }
   const folder = resolve(place ?? ".");
   switch (word) {

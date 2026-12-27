@@ -10,7 +10,7 @@ Set the `address` too. Without it the pages work, but they have no link preview 
 ## Any static host
 
 ```bash
-npx keybtab build
+npx @aliturki/keybtab build
 ```
 
 Upload everything inside `site/`. `THIRD_PARTY.txt` and `OFL.txt` hold the licences of the libraries and fonts in the pages, so keep them. The host must do two things:
@@ -27,7 +27,7 @@ The wizard asks for a Worker name, a domain if you have one, and an API token.
 1. Create the token at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) with the template "Edit Cloudflare Workers".
 2. Paste it when the wizard asks. It is checked with Cloudflare before it is saved.
 3. Read the plan. It says which Worker and which domain will be created or replaced.
-4. Agree, or say no and run `npx keybtab deploy` later.
+4. Agree, or say no and run `npx @aliturki/keybtab deploy` later.
 
 <Callout type="warn">
   If your domain already has a DNS record, the deployment replaces it. The plan says so before you agree.
@@ -38,7 +38,7 @@ A domain must already be on the same Cloudflare account. Without one, Cloudflare
 To check everything without publishing, which needs no token:
 
 ```bash
-npx keybtab deploy --dry-run
+npx @aliturki/keybtab deploy --dry-run
 ```
 
 In a script or CI, set the two values and agree in advance:
@@ -46,7 +46,7 @@ In a script or CI, set the two values and agree in advance:
 ```bash
 export CLOUDFLARE_API_TOKEN=...
 export CLOUDFLARE_ACCOUNT_ID=...
-npx keybtab deploy --yes
+npx @aliturki/keybtab deploy --yes
 ```
 
 Publishing runs Cloudflare's own tool, `wrangler`, through `npx`.
@@ -54,14 +54,14 @@ Publishing runs Cloudflare's own tool, `wrangler`, through `npx`.
 ## Docker
 
 ```bash
-npx keybtab deploy
+npx @aliturki/keybtab deploy
 ```
 
 This builds a small nginx image and starts one container on `127.0.0.1:3570`. Change the port with [`hosting.dockerPort`](./configuration.mdx#hosting). Only the machine itself can reach it, so put your web server or tunnel in front of it.
 
 ## Change a copy that is online
 
-Change the settings, then run `npx keybtab deploy` again, or build and upload the files.
+Change the settings, then run `npx @aliturki/keybtab deploy` again, or build and upload the files.
 
 If you only changed settings that the pages read, you can also edit `site/settings.js` on the host. The name in search results and link previews changes only with a new build.
 

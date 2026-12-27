@@ -58,7 +58,7 @@ function commandFor(answers: Answers): string {
   const flags = changes
     .filter(([, , isChanged]) => isChanged)
     .map(([setting, value]) => `--set ${quoted(`${setting}=${value}`)}`);
-  return ["npx keybtab setup my-copy --yes", ...flags].join(" ");
+  return ["npx @aliturki/keybtab setup my-copy --yes", ...flags].join(" ");
 }
 
 interface SelectProps<T extends string> {
